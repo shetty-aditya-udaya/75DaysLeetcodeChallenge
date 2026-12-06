@@ -6,22 +6,22 @@
 #         self.right = right
 class Solution:
     def rightSideView(self, root: TreeNode | None) -> list[int]:
-        if not root:
-            return []
-        result = []
-        queue = deque()
-        queue.append(root)
-        while len(queue)!=0:
-            level_size = len(queue)
-            for i in range(level_size):
-                node = queue.popleft()
-                if i==level_size-1:
-                    result.append(node.val)
-                if node.left:
-                    queue.append(node.left)
-                if node.right:
-                    queue.append(node.right)
-        return result
+        ans = []
+
+        def dfs(node,level):
+            if node is None:
+                return []
+            if len(ans) == level:
+                ans.append(node.val)
+            if node.right:
+                dfs(node.right,level+1)
+            if node.left:
+                dfs(node.left,level+1)
+
+        dfs(root,0)
+        return ans
+
+
 
 
         
